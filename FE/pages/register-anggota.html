@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><title>Register - MUL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head><body class="p-5">
+<div class="container" style="max-width:720px;">
+  <h3>Registrasi Anggota Baru</h3>
+  <form id="reg-form">
+    <div class="form-row">
+      <div class="form-group col-md-4"><label>Kode Anggota</label><input id="kode" class="form-control" required></div>
+      <div class="form-group col-md-8"><label>Nama</label><input id="nama" class="form-control" required></div>
+    </div>
+    <div class="form-group"><label>Email</label><input id="email" class="form-control"></div>
+    <div class="form-group"><label>Telepon</label><input id="telepon" class="form-control"></div>
+    <div class="form-group"><label>Alamat</label><textarea id="alamat" class="form-control"></textarea></div>
+    <button class="btn btn-success">Register</button>
+  </form>
+</div>
+<script>
+const API_BASE = '/api';
+document.getElementById('reg-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const payload = {
+    kode_anggota: document.getElementById('kode').value,
+    nama: document.getElementById('nama').value,
+    email: document.getElementById('email').value,
+    telepon: document.getElementById('telepon').value,
+    alamat: document.getElementById('alamat').value,
+    tanggal_bergabung: new Date().toISOString().slice(0,10),
+    status: 'aktif',
+    username: document.getElementById('kode').value,
+    password: 'mul' + document.getElementById('kode').value
+  };
+  const res = await fetch(`${API_BASE}/anggota`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+  if (!res.ok) return alert('Gagal registrasi');
+  alert('Registrasi berhasil. Silakan login dengan username = kode anggota dan password = mul'+payload.kode_anggota);
+  window.location.href = '/pages/login.html';
+});
+</script>
+</body></html>
